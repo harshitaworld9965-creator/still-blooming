@@ -143,8 +143,9 @@ export default function StoryChart({ keys, entries, done = {}, journal = [], hap
 
   const marker = (h) => sel != null && <line x1={x(sel)} x2={x(sel)} y1="0" y2={h} stroke="#4A3B6B" strokeWidth="2" opacity=".3" />;
 
-  const k = sel != null ? keys[sel] : null;
-  const e = k ? entries[k] : null;
+  // If you switch from Month to Week, a day picked on the longer chart may not exist any more.
+  const k = sel != null && sel < n ? keys[sel] : null;
+    const e = k ? entries[k] : null;
   const did = k ? done[k] || [] : [];
     const wrote = k ? notes[k] || [] : [];
   const tagsThatDay = k ? happened[k] || [] : [];
@@ -248,7 +249,7 @@ export default function StoryChart({ keys, entries, done = {}, journal = [], hap
 
       {interactive && (
         <div className="sc-day" aria-live="polite">
-          {sel == null ? (
+                    {k == null ?  (
             <span className="soft-note">Tap or slide across the chart to see any day.</span>
           ) : (
             <>
