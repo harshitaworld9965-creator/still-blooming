@@ -158,7 +158,7 @@ export default function Today({ mode }) {
             <div className="stepper">
               <button onClick={() => setEntry({ sleep: Math.max(0, (entry?.sleep ?? 7) - 0.5) })} aria-label="Less sleep">−</button>
               <output>{entry?.sleep ?? 7} h</output>
-              <button onClick={() => setEntry({ sleep: Math.min(14, (entry?.sleep ?? 7) + 0.5) })} aria-label="More sleep">+</button>
+              <button onClick={() => setEntry({ sleep: Math.min(24, (entry?.sleep ?? 7) + 0.5) })} aria-label="More sleep">+</button>
             </div>
           </div>
 

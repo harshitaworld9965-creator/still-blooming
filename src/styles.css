@@ -390,3 +390,18 @@ textarea { resize: none; }
   .app { padding: 0; max-width: none; }
 }
 .date-input { width: auto; font-weight: 800; color: var(--plum); }
+/* ---------- story chart ---------- */
+.story-card p { font-size: 1rem; line-height: 1.5; }
+.notice { border: 2px solid var(--lav); }
+.sc-plots { touch-action: pan-y; cursor: crosshair; user-select: none; -webkit-user-select: none; }
+.sc-head { font-weight: 900; margin: 10px 0 4px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.sc-head:first-child { margin-top: 0; }
+.sc-head span { font-size: .75rem; font-weight: 800; opacity: .6; display: flex; align-items: center; gap: 4px; }
+.sw { display: inline-block; width: 9px; height: 9px; border-radius: 2px; margin-left: 6px; }
+.sw.short { background: #B8A5D6; }
+.sw.long { background: #6b5a8e; }
+.sc-axis { display: flex; justify-content: space-between; font-size: .75rem; font-weight: 800; opacity: .6; margin-top: 4px; }
+.sc-day { margin-top: 12px; background: var(--lav-soft); border-radius: 14px; padding: 10px 12px; min-height: 52px; animation: view-in .25s ease-out; }
+.sc-day p { font-weight: 700; font-size: .92rem; margin-top: 2px; }
+.sc-did { opacity: .85; }
+.sc-quote { font-style: italic; opacity: .8; }

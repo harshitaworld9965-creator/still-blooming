@@ -83,7 +83,7 @@ export default function PastDaySheet({ open, onClose }) {
         <div className="stepper">
           <button onClick={() => setSleep((s) => Math.max(0, s - 0.5))} aria-label="Less sleep">−</button>
           <output>{sleep} h</output>
-          <button onClick={() => setSleep((s) => Math.min(14, s + 0.5))} aria-label="More sleep">+</button>
+          <button onClick={() => setSleep((s) => Math.min(24, s + 0.5))} aria-label="More sleep">+</button>
         </div>
       </div>
 
