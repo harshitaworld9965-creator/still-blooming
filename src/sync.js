@@ -1,8 +1,8 @@
 import { createClient } from '@supabase/supabase-js';
 
 // Set these in a .env file (and in Vercel → Settings → Environment Variables).
-const url = import.meta.env.VITE_SUPABASE_URL;
-const key = import.meta.env.VITE_SUPABASE_ANON_KEY;
+const url = 'https://qchzxdtyvetmpkcnnkmv.supabase.co';
+const key = 'sb_publishable_eskM9c3qzxiM9lXsp-M25w_-t0Enr4L';
 
 export const supabase = url && key ? createClient(url, key) : null;
 export const TABLE = 'still_blooming';
