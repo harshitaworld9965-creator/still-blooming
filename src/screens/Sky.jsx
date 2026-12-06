@@ -20,7 +20,10 @@ export default function Sky({ go }) {
   const { state } = useStore();
   const [range, setRange] = useState(30);
   const [adding, setAdding] = useState(false);
-  const keys = lastNDays(range);
+  // Start the chart at your first check-in, so a new month isn't mostly empty (at least 7 days shown).
+  const all = lastNDays(range);
+  const first = all.findIndex((k) => state.entries[k]);
+  const keys = first > 0 ? all.slice(Math.min(first, all.length - 7)) : all;
   const s = stats(state.entries, keys);
   const shift = recentShift(state.entries);
 
