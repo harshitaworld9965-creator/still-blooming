@@ -389,3 +389,4 @@ textarea { resize: none; }
   .card { box-shadow: none; border: 1px solid #ddd; }
   .app { padding: 0; max-width: none; }
 }
+.date-input { width: auto; font-weight: 800; color: var(--plum); }

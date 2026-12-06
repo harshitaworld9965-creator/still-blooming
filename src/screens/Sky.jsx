@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useStore } from '../store.jsx';
 import { lastNDays, stats, recentShift, prettyDate } from '../lib.js';
 import { Scene, Pug, Art } from '../components/ui.jsx';
+import PastDaySheet from '../components/PastDaySheet.jsx';
 
 const RANGES = [
   { n: 7, label: 'Week' },
@@ -91,6 +92,7 @@ export function MoodChart({ keys, entries }) {
 export default function Sky({ go }) {
   const { state } = useStore();
   const [range, setRange] = useState(30);
+  const [adding, setAdding] = useState(false);
   const keys = lastNDays(range);
   const s = stats(state.entries, keys);
   const shift = recentShift(state.entries);
@@ -123,6 +125,8 @@ export default function Sky({ go }) {
           <MoodChart keys={keys} entries={state.entries} />
         </section>
 
+        <button className="btn big light" onClick={() => setAdding(true)}>+ Add a past day</button>
+
         <div className="stat-row">
           <div className="card stat"><span>Steady days</span><b>{s.steady}</b></div>
           <div className="card stat"><span>Avg sleep</span><b>{s.avg == null ? '–' : `${s.avg.toFixed(1)}h`}</b></div>
@@ -136,6 +140,8 @@ export default function Sky({ go }) {
 
         <button className="btn big" onClick={() => go('report')}>Share with my doctor</button>
       </div>
+
+      <PastDaySheet open={adding} onClose={() => setAdding(false)} />
     </div>
   );
 }
