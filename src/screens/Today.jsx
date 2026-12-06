@@ -2,6 +2,8 @@ import { useEffect, useRef, useState } from 'react';
 import { useStore, newId } from '../store.jsx';
 import { MOODS, moodLabel, todayKey, flowerType, growth, recentShift, pugReply, haptic } from '../lib.js';
 import { Scene, Pug, Art, Confetti, moodArt } from '../components/ui.jsx';
+import { usePugReply } from '../ai.js';
+import { allTags } from './Happened.jsx';
 
 const ENERGY = ['Low', 'Okay', 'High'];
 
@@ -105,8 +107,10 @@ export default function Today({ mode }) {
   const shift = recentShift(state.entries);
   const face = entry ? (entry.mood <= -2 ? 'sad' : entry.mood >= 2 ? 'calm' : 'happy') : 'happy';
   const name = state.name ? `, ${state.name}` : '';
-  const bubble = entry ? pugReply(entry) : `${greeting()}${name}! How’s your sky today?`;
-
+  // The pug's reply: a built-in line first, then a personal AI reply once you've checked in.
+  const aiBubble = usePugReply(state, entry, entry ? pugReply(entry) : null, allTags(state));
+  const bubble = entry ? aiBubble : `${greeting()}${name}! How’s your sky today?`;
+  
   return (
     <div className="screen">
       <Scene bg="today" height={400}>

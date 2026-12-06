@@ -461,3 +461,14 @@ textarea { resize: none; }
 .bubbles { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
 .bubble-tag { display: inline-flex; align-items: center; gap: 2px; background: #fff; border-radius: 999px; padding: 4px 9px; box-shadow: 0 2px 0 rgba(40, 70, 45, .15); }
 .bubble-tag small { font-size: .7rem; font-weight: 900; opacity: .6; }
+/* ---------- AI cards ---------- */
+.ai-head { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+.ai-head b { font-size: 1.1rem; }
+.ai-q { width: 40px; height: 40px; border-radius: 50%; background: var(--yellow); display: grid; place-items: center; font-weight: 900; font-size: 1.3rem; color: var(--plum); flex: none; }
+.ai-text { line-height: 1.6; font-weight: 700; white-space: pre-wrap; }
+.ai-answer small { display: block; font-weight: 800; opacity: .6; margin-bottom: 4px; }
+.ai-suggest { margin-bottom: 4px; }
+.ai-suggest .chip { text-align: left; font-size: .85rem; }
+.crisis-box.plain { border: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.letter-body { white-space: pre-wrap; line-height: 1.65; font-weight: 700; background: #fbf5ea; border-radius: 14px; padding: 14px; margin-top: 8px; font-size: 1.02rem; }
+.past-letters .link { padding: 4px 0; display: block; }

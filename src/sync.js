@@ -56,6 +56,9 @@ export function merge(local, remote) {
   for (const j of [...(remote.journal || []), ...(local.journal || [])]) if (!gone.has(j.id)) byId.set(j.id, j);
   const journal = [...byId.values()].sort((a, b) => b.created - a.created);
 
+   // The pug's weekly letters: keep every week from both sides.
+  const pugLetters = { ...(remote.pugLetters || {}), ...(local.pugLetters || {}) };
+
   const newer = (local.updatedAt || 0) >= (remote.updatedAt || 0) ? local : remote;
-  return { ...newer, entries, done, events, tags, journal, deleted };
+  return { ...newer, entries, done, events, tags, journal, pugLetters, deleted };
 }

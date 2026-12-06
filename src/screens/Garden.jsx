@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useStore } from '../store.jsx';
 import { keyOf, flowerType, growth, moodLabel, prettyDate, haptic } from '../lib.js';
 import { Scene, Pug, Art, Chevron, moodArt } from '../components/ui.jsx';
+import WeeklyLetter from '../components/WeeklyLetter.jsx';
 
 export default function Garden() {
   const { state } = useStore();
@@ -103,6 +104,7 @@ export default function Garden() {
           <span><Art name="i-sun" size={30} /> Up</span>
         </div>
         <p className="soft-note center on-grass">Nothing here ever wilts.</p>
+                <WeeklyLetter />
       </div>
     </div>
   );

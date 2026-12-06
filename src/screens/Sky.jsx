@@ -5,6 +5,7 @@ import { Scene, Pug, Art } from '../components/ui.jsx';
 import PastDaySheet from '../components/PastDaySheet.jsx';
 import StoryChart, { tellStory } from '../components/StoryChart.jsx';
 import { allTags, tagsOn } from './Happened.jsx';
+import SkyAI from '../components/SkyAI.jsx';
 
 const RANGES = [
   { n: 7, label: 'Week', period: 'This week' },
@@ -58,7 +59,7 @@ export default function Sky({ go }) {
         <section className="card">
           <StoryChart keys={keys} entries={state.entries} done={state.done} journal={state.journal} happened={happened} />
         </section>
-
+        <SkyAI keys={keys} period={period} />
         <button className="btn big light" onClick={() => setAdding(true)}>+ Add a past day</button>
 
         <div className="stat-row">
