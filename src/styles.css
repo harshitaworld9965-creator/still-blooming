@@ -472,3 +472,29 @@ textarea { resize: none; }
 .crisis-box.plain { border: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
 .letter-body { white-space: pre-wrap; line-height: 1.65; font-weight: 700; background: #fbf5ea; border-radius: 14px; padding: 14px; margin-top: 8px; font-size: 1.02rem; }
 .past-letters .link { padding: 4px 0; display: block; }
+/* ---------- tablets: use the extra width ---------- */
+@media (min-width: 700px) {
+  :root { font-size: 17px; }
+  .app { max-width: 820px; }
+  .tabbar, .growbar { max-width: 820px; }
+  .toast { max-width: 780px; }
+  .confetti, .sheet { max-width: 820px; }
+  .content, .page { padding: 10px 32px 28px; gap: 16px; }
+  .scene { min-height: 360px; }
+  .bubble { font-size: 1.1rem; }
+  .pug-wrap { transform: scale(1.15); transform-origin: 50% 100%; }
+
+  /* Bigger mood buttons and garden flowers */
+  .mood { aspect-ratio: auto; height: 64px; }
+  .plot { height: 72px; }
+  .plot .art { width: 56px !important; height: 56px !important; }
+
+  .cols2 { gap: 16px; }
+  .stat-row { gap: 14px; }
+  .quick { margin: 0 -32px; padding-left: 32px; padding-right: 32px; }
+}
+
+/* Big tablets in landscape: keep it comfortable, not stretched */
+@media (min-width: 1100px) {
+  .app, .tabbar, .growbar, .confetti, .sheet { max-width: 900px; }
+}
