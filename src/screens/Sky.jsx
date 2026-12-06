@@ -4,6 +4,7 @@ import { lastNDays, stats, recentShift } from '../lib.js';
 import { Scene, Pug, Art } from '../components/ui.jsx';
 import PastDaySheet from '../components/PastDaySheet.jsx';
 import StoryChart, { tellStory } from '../components/StoryChart.jsx';
+import { allTags, tagsOn } from './Happened.jsx';
 
 const RANGES = [
   { n: 7, label: 'Week', period: 'This week' },
@@ -20,10 +21,13 @@ export default function Sky({ go }) {
   const { state } = useStore();
   const [range, setRange] = useState(30);
   const [adding, setAdding] = useState(false);
-  // Start the chart at your first check-in, so a new month isn't mostly empty (at least 7 days shown).
-   const keys = lastNDays(range);
+  const keys = lastNDays(range);
   const s = stats(state.entries, keys);
   const shift = recentShift(state.entries);
+
+  // "What happened" tags per day, as readable text for the chart's day card.
+  const tagInfo = Object.fromEntries(allTags(state).map((t) => [t.id, `${t.emoji} ${t.label}`]));
+  const happened = Object.fromEntries(keys.map((k) => [k, tagsOn(state, k).map((id) => tagInfo[id]).filter(Boolean)]));
 
   const period = RANGES.find((r) => r.n === range).period;
   const story = tellStory(keys, state.entries, period);
@@ -52,7 +56,7 @@ export default function Sky({ go }) {
         </div>
 
         <section className="card">
-          <StoryChart keys={keys} entries={state.entries} done={state.done} journal={state.journal} />
+          <StoryChart keys={keys} entries={state.entries} done={state.done} journal={state.journal} happened={happened} />
         </section>
 
         <button className="btn big light" onClick={() => setAdding(true)}>+ Add a past day</button>

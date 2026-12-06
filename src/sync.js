@@ -1,6 +1,6 @@
 import { createClient } from '@supabase/supabase-js';
 
-// Set these in a .env file (and in Vercel → Settings → Environment Variables).
+// Your Supabase project. The publishable key is meant to be public; your data is protected by the database rules.
 const url = 'https://qchzxdtyvetmpkcnnkmv.supabase.co';
 const key = 'sb_publishable_eskM9c3qzxiM9lXsp-M25w_-t0Enr4L';
 
@@ -18,7 +18,8 @@ export function stable(v) {
 
 // Combine this device's data with the copy in the cloud, without losing either.
 // - check-ins: the most recently edited version of each day wins
-// - done items and journal entries: everything from both, minus anything deleted
+// - done items, "what happened" tags and journal entries: everything from both, minus anything deleted
+// - your own tags: every one from both sides
 // - name, people and other settings: whichever side changed last
 export function merge(local, remote) {
   if (!remote) return local;
@@ -31,19 +32,30 @@ export function merge(local, remote) {
     if (!r || (e.at || 0) >= (r.at || 0)) entries[day] = e;
   }
 
-  const done = {};
-  const days = new Set([...Object.keys(local.done || {}), ...Object.keys(remote.done || {})]);
-  for (const day of days) {
-    const byId = new Map();
-    for (const d of [...(remote.done?.[day] || []), ...(local.done?.[day] || [])]) if (!gone.has(d.id)) byId.set(d.id, d);
-    const list = [...byId.values()].sort((a, b) => (a.at || 0) - (b.at || 0));
-    if (list.length) done[day] = list;
-  }
+  // Lists kept per day (done items, "what happened" tags): keep everything from both sides.
+  const perDay = (key) => {
+    const out = {};
+    const days = new Set([...Object.keys(local[key] || {}), ...Object.keys(remote[key] || {})]);
+    for (const day of days) {
+      const byId = new Map();
+      for (const d of [...(remote[key]?.[day] || []), ...(local[key]?.[day] || [])]) if (!gone.has(d.id)) byId.set(d.id, d);
+      const list = [...byId.values()].sort((a, b) => (a.at || 0) - (b.at || 0));
+      if (list.length) out[day] = list;
+    }
+    return out;
+  };
+  const done = perDay('done');
+  const events = perDay('events');
+
+  // Your own tags: keep every one from both sides.
+  const tagMap = new Map();
+  for (const t of [...(remote.tags || []), ...(local.tags || [])]) tagMap.set(t.id, t);
+  const tags = [...tagMap.values()];
 
   const byId = new Map();
   for (const j of [...(remote.journal || []), ...(local.journal || [])]) if (!gone.has(j.id)) byId.set(j.id, j);
   const journal = [...byId.values()].sort((a, b) => b.created - a.created);
 
   const newer = (local.updatedAt || 0) >= (remote.updatedAt || 0) ? local : remote;
-  return { ...newer, entries, done, journal, deleted };
+  return { ...newer, entries, done, events, tags, journal, deleted };
 }

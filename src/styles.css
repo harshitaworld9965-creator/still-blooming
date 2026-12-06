@@ -405,3 +405,20 @@ textarea { resize: none; }
 .sc-day p { font-weight: 700; font-size: .92rem; margin-top: 2px; }
 .sc-did { opacity: .85; }
 .sc-quote { font-style: italic; opacity: .8; }
+/* ---------- moments: what happened ---------- */
+.date-chip { width: auto; border: 0; border-radius: 999px; padding: 8px 12px; font-weight: 900; color: var(--plum); background: var(--card); }
+.tag-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.tag { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 10px 4px; border-radius: 16px; background: var(--lav-soft); font-weight: 800; font-size: .85rem; text-align: center; box-shadow: 0 3px 0 #d4c8e8; transition: transform .25s var(--spring), background .2s; }
+.tag:active { transform: translateY(3px); box-shadow: none; }
+.tag.on { background: var(--yellow); box-shadow: 0 3px 0 #d9b84f; transform: scale(1.04); }
+.tag.add { background: transparent; border: 2px dashed var(--lav); box-shadow: none; }
+.tag-emoji { font-size: 1.5rem; line-height: 1; }
+.tag-emoji.big { font-size: 2rem; }
+.add-tag { margin-top: 12px; }
+.pattern { display: flex; align-items: center; gap: 12px; }
+.pattern.low { border: 2px solid var(--lav); }
+.pattern.up { border: 2px solid var(--yellow); }
+.pattern b { display: block; }
+.pattern p { font-size: .92rem; }
+.recent-day { width: 100%; text-align: left; display: flex; flex-direction: column; gap: 4px; }
+.recent-day span { font-weight: 700; opacity: .8; font-size: .92rem; }

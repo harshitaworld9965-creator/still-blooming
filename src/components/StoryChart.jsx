@@ -83,7 +83,7 @@ export function tellStory(keys, entries, period) {
   return parts.join(' ');
 }
 
-export default function StoryChart({ keys, entries, done = {}, journal = [], interactive = true }) {
+export default function StoryChart({ keys, entries, done = {}, journal = [], happened = {}, interactive = true }) {
   const uid = useId().replace(/:/g, '');
   const wrap = useRef(null);
   const [sel, setSel] = useState(null);
@@ -146,7 +146,8 @@ export default function StoryChart({ keys, entries, done = {}, journal = [], int
   const k = sel != null ? keys[sel] : null;
   const e = k ? entries[k] : null;
   const did = k ? done[k] || [] : [];
-  const wrote = k ? notes[k] || [] : [];
+    const wrote = k ? notes[k] || [] : [];
+  const tagsThatDay = k ? happened[k] || [] : [];
 
   return (
     <div className="story-chart">
@@ -257,6 +258,7 @@ export default function StoryChart({ keys, entries, done = {}, journal = [], int
               ) : (
                 <p>No check-in this day.</p>
               )}
+                            {tagsThatDay.length > 0 && <p className="sc-did">Happened: {tagsThatDay.join(', ')}</p>}
               {did.length > 0 && <p className="sc-did">Did: {did.map((d) => `${d.emoji} ${d.text}`).join(', ')}</p>}
               {e?.note && <p className="sc-quote">“{e.note}”</p>}
               {wrote.map((j) => <p key={j.id} className="sc-quote">✉ “{j.text.length > 140 ? j.text.slice(0, 140) + '…' : j.text}”</p>)}

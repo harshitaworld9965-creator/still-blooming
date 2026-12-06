@@ -5,7 +5,7 @@ import { Art, MenuIcon } from './components/ui.jsx';
 import Today from './screens/Today.jsx';
 import Garden from './screens/Garden.jsx';
 import Sky from './screens/Sky.jsx';
-import Journal from './screens/Journal.jsx';
+import Happened from './screens/Happened.jsx';
 import Report from './screens/Report.jsx';
 import Menu from './screens/Menu.jsx';
 
@@ -13,7 +13,7 @@ const TABS = [
   { id: 'today', label: 'Today', art: 'i-today' },
   { id: 'garden', label: 'Garden', art: 'i-garden' },
   { id: 'sky', label: 'Sky', art: 'i-sky' },
-  { id: 'journal', label: 'Journal', art: 'i-envelope' },
+  { id: 'moments', label: 'Moments', art: 'i-lantern' },
 ];
 
 export default function App() {
@@ -36,7 +36,7 @@ export default function App() {
   else if (tab === 'today') view = <Today mode={mode} />;
   else if (tab === 'garden') view = <Garden />;
   else if (tab === 'sky') view = <Sky go={go} />;
-  else view = <Journal mode={mode} />;
+  else view = <Happened />;
 
   return (
     <div className={`app ${mode}`}>
